@@ -1,59 +1,76 @@
-# Esife
+# 🖥️ ESI-FE: Frontend SPA para Plataforma de Venta de Entradas
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.0.
+[![Angular](https://img.shields.io/badge/Angular-21-DD0031.svg)](https://angular.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue.svg)](https://www.typescriptlang.org/)
+[![SSR](https://img.shields.io/badge/SSR-Express%20%26%20Node-green.svg)](https://angular.dev/guide/ssr)
+[![Stripe](https://img.shields.io/badge/Checkout-Stripe.js-635BFF.svg)](https://stripe.com/)
+[![Tests](https://img.shields.io/badge/tests-Vitest-yellow.svg)](https://vitest.dev/)
 
-## Development server
+Aplicación web Single Page Application (SPA) para la **plataforma distribuida de venta de entradas para espectáculos**, desarrollada colaborativamente en la Escuela Superior de Informática (UCLM).
 
-To start a local development server, run:
+Construida con la última versión de **Angular 21**, incorpora Server-Side Rendering (**SSR**), sistema de **cola virtual de espera** para alta demanda y pasarela de checkout integrada con **Stripe Elements**.
+
+---
+
+## 🌐 Ecosistema de la Plataforma
+
+Este frontend se comunica con dos microservicios backend independientes:
+
+* 🖥️ **Frontend SPA:** [dpm124/esife](https://github.com/dpm124/esife) *(este repositorio)*.
+* 👤 **Microservicio de Usuarios:** [dpm124/esiusuarios](https://github.com/dpm124/esiusuarios) (Spring Boot 3 + Spring Security + OWASP).
+* 🎟️ **Microservicio de Entradas:** [dpm124/esientradas](https://github.com/dpm124/esientradas) (Spring Boot 3 + MySQL + Stripe API & Webhooks).
+
+---
+
+## 🚀 Funcionalidades y Vistas Principales
+
+* **🧭 Catálogo de Espectáculos (`/espectaculos`):** Visualización reactiva de eventos disponibles, agrupación por fechas y consulta de disponibilidad de localidades.
+* **⏳ Sala de Espera Virtual (`/cola`):** Mecanismo de cola de espera para mitigar picos de concurrencia y regular el flujo de usuarios hacia la pasarela de compra.
+* **💳 Pasarela de Pago Integrada (`/pago`):** Integración nativa con **Stripe Elements** (`@stripe/stripe-js`) para pago seguro con tarjeta sin almacenar datos bancarios en cliente.
+* **🔐 Autenticación y Gestión de Cuentas (`/login`, `/perfil`):**
+  * Acceso seguro y visualización reactiva de visibilidad de contraseñas.
+  * Flujo de recuperación y reseteo de credenciales mediante token enviado por correo electrónico (`/recuperar`, `/reset-password`).
+  * Cancelación y edición de cuenta con confirmación modal.
+
+---
+
+## 🛠️ Stack Tecnológico
+
+* **Framework:** Angular 21 (Componentes standalone y arquitectura reactiva moderna)
+* **Lenguaje:** TypeScript 5.9
+* **Server-Side Rendering (SSR):** `@angular/ssr` sobre servidor Express
+* **Pasarela de Pago:** `@stripe/stripe-js`
+* **Testing:** Suite de pruebas unitarias configurada con **Vitest**
+
+---
+
+## ⚙️ Puesta en Marcha
+
+### Prerrequisitos
+
+* Node.js (v20 o superior recomendado)
+* npm (v10 o superior)
+
+### Instalación y Ejecución
 
 ```bash
-ng serve
+# 1. Instalar dependencias
+npm install
+
+# 2. Iniciar servidor de desarrollo local (puerto 4200)
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+La aplicación estará disponible en `http://localhost:4200/`.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### Ejecutar Pruebas Unitarias
 
 ```bash
-ng generate component component-name
+npm test
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### Compilar para Producción
 
 ```bash
-ng generate --help
+npm run build
 ```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
